@@ -38,18 +38,53 @@ if host=='olcf':
     # # htype,first_file,num_files = 'output.monthly.AVERAGE.nmonths_x1',0,12
     # lat1,lat2 = -30,30
 
-    # ZM baseline simulations
-    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','archive/atm/hist'
-    scrip_file = os.getenv('HOME')+f'/E3SM/data_grid/ne30pg2_scrip.nc'
-    # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010-SCREAMv1',          n='ne256 noZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010xx-ZM-CICE',         n='ne256 w/ZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010xx-ZM-CICE.L128v3.6',n='ne256 w/ZM L128v3.6', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    prefix = 'E3SM.2026-ZM-BASE-01.ne256pg2.NN_256.F2010xx-ZM-CICE.COSP'
-    add_case(f'{prefix}',                            clr='red',     n='ne256+ZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    add_case(f'{prefix}.L128v3.6',                   clr='green',   n='ne256+ZM+L128v4', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    add_case(f'{prefix}.L128v3.6.phys_order_swap_1', clr='blue',    n='ne256+ZM+L128v4+swap', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # htype,first_file,num_files = 'output.1da.AVERAGE.nhours_x24',0,73*5 # 5 years - make sure year 1 files are not present
-    htype,first_file,num_files = 'output.1da.AVERAGE.nhours_x24',73*3,73*1 # 1 year
+    # # ZM baseline simulations
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','archive/atm/hist'
+    # scrip_file = os.getenv('HOME')+f'/E3SM/data_grid/ne30pg2_scrip.nc'
+    # # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010-SCREAMv1',          n='ne256 noZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010xx-ZM-CICE',         n='ne256 w/ZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010xx-ZM-CICE.L128v3.6',n='ne256 w/ZM L128v3.6', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # prefix = 'E3SM.2026-ZM-BASE-01.ne256pg2.NN_256.F2010xx-ZM-CICE.COSP'
+    # add_case(f'{prefix}',                            clr='red',     n='ne256+ZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case(f'{prefix}.L128v3.6',                   clr='green',   n='ne256+ZM+L128v4', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case(f'{prefix}.L128v3.6.phys_order_swap_1', clr='blue',    n='ne256+ZM+L128v4+swap', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # htype,first_file,num_files = 'output.1da.AVERAGE.nhours_x24',0,73*5 # 5 years - make sure year 1 files are not present
+    # htype,first_file,num_files = 'output.1da.AVERAGE.nhours_x24',73*3,73*1 # 1 year
+    # lat1,lat2 = -30,30
+
+
+    # # v4 baseline
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    # obs_root = '/lustre/orion/cli115/proj-shared/hannah6/obs_data/ERA5/diag_data_remap_ne30pg2'
+    # add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # htype,first_file,num_files = 'output.1da_ne30pg2.AVERAGE',None,None
+    # lat1,lat2 = -30,30
+
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2',                         n='ctrl',                   p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_0.0001',             p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T',       n='ftm_0.0001.rhc0_T',      p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T.tc0_T', n='ftm_0.0001.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_1e-5',               p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T',         n='ftm_1e-5.rhc0_T',        p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T.tc0_T',   n='ftm_1e-5.rhc0_T.tc0_T',  p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T',                  n='rhc0_T',                 p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T.tc0_T',            n='rhc0_T.tc0_T',           p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # htype = 'output.1da.AVERAGE.ndays_x'
+    # htype = 'output.121hr.INSTANT.nhours_x121'
+    # lat1,lat2 = -30,30
+
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    kwargs = {'p':tmp_path,'s':tmp_sub,'scrip_file':scrip_file}
+    add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='pfrz_F.ovs_F',**kwargs)
+    add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T',       n='pfrz_T.ovs_F',**kwargs)
+    add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F.ovs_T', n='pfrz_F.ovs_T',**kwargs)
+    add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T.ovs_T', n='pfrz_T.ovs_T',**kwargs)
+    # htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
+    htype = 'output.121hr.INSTANT.nhours_x121'
     lat1,lat2 = -30,30
 
 
@@ -66,14 +101,22 @@ if host=='nersc':
 # add_var(x_var='VapWaterPath', y_var='precip_total_surf_mass_flux', str='precip vs VWP', \
 #         htype=htype, xbin_min=20,xbin_max=64,use_log=False)
 
-add_var(x_var='precip_total_surf_mass_flux', y_var='LW_flux_up_at_model_top', str='OLR vs precip_total', \
-        htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+# add_var(x_var='precip_total_surf_mass_flux', y_var='LW_flux_up_at_model_top', str='OLR vs precip_total', \
+#         htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
 
-add_var(x_var='zm_prec', y_var='LW_flux_up_at_model_top', str='OLR vs zm_prec', \
-        htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+# add_var(x_var='zm_prec', y_var='LW_flux_up_at_model_top', str='OLR vs zm_prec', \
+#         htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
 
 # add_var(x_var='zm_prec', y_var='SW_flux_up_at_model_top', str='TOA SW up vs zm_prec', \
 #         htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+
+
+add_var(x_var='zm_prec', y_var='zm_cape', str='zm_cape up vs zm_prec', \
+        htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+
+add_var(x_var='zm_prec', y_var='zm_lel_klev', str='zm_lel_klev up vs zm_prec', \
+        htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+
 
 # add_var(x_var='precip_total_surf_mass_flux', y_var='wind_speed_10m', str='wspd_10m vs precip', \
 #         htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
@@ -94,6 +137,11 @@ add_var(x_var='zm_prec', y_var='LW_flux_up_at_model_top', str='OLR vs zm_prec', 
 
 # add_var(x_var='precip_total_surf_mass_flux', y_var='zm_activity', str='zm_activity vs precip', \
 #     htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+
+# add_var(x_var='VapWaterPath', y_var='zm_activity', str='zm_activity vs VWP', \
+#         htype=htype, xbin_min=20,xbin_max=64,use_log=False)
+# add_var(x_var='LiqWaterPath', y_var='zm_activity', str='zm_activity vs LWP', \
+#     htype=htype, xbin_min=0.01,xbin_max=8,use_log=True)
 
 # add_var(x_var='precip_total_surf_mass_flux', y_var='zm_prec', str='zm_prec (fraction) vs precip', \
 #     htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
@@ -119,6 +167,15 @@ add_var(x_var='zm_prec', y_var='LW_flux_up_at_model_top', str='OLR vs zm_prec', 
 
 # add_var(x_var='precip_total_surf_mass_flux', y_var='omega', str='omega vs precip', \
 #         htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+
+# add_var(x_var='zm_c0_sat_frac', y_var='zm_prec', str='zm_prec vs zm_c0_sat_frac', \
+#     htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+
+# add_var(x_var='zm_c0_rh_fac', y_var='zm_prec', str='zm_prec vs zm_c0_rh_fac', \
+#     htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+
+# add_var(x_var='zm_c0_eff', y_var='zm_prec', str='zm_prec vs zm_c0_eff', \
+#     htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
 
 #---------------------------------------------------------------------------------------------------
 
@@ -210,11 +267,18 @@ for v in range(num_var):
                 file_list = get_file_list(f'{case_dir}/{case[c]}/{case_sub}/*{htype_3D}*')
                 ds_3D = xr.open_mfdataset( file_list )
                 y_da = ds_3D[ var_opts['y_var'] ].min(dim='lev')
-            elif var_opts['y_var']=='zm_prec':
+            elif var_opts['y_var']=='zm_prec' and var_opts['x_var']=='precip_total_surf_mass_flux':
                 # convert ZM precip into fraction of total
-                y_da = ds[ var_opts['y_var'] ] / ds['precip_total_surf_mass_flux']
+                prec_tot = ds['precip_total_surf_mass_flux']
+                y_da = ds[ var_opts['y_var'] ] / prec_tot.where(np.abs(prec_tot)<1e30)
             else:
                 y_da = ds[ var_opts['y_var'] ]
+            #-------------------------------------------------------------------
+            # EAMxx writes fill values (3.4028236e+33) without a _FillValue
+            # attribute (e.g. precip on the initial output step), so xarray
+            # does not mask them - mask explicitly before binning
+            x_da = x_da.where(np.abs(x_da)<1e30)
+            y_da = y_da.where(np.abs(y_da)<1e30)
             #-------------------------------------------------------------------
             if 'prec' in var_opts['x_var']: x_da = x_da *86400.*1e3
             #-------------------------------------------------------------------

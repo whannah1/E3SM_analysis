@@ -144,7 +144,8 @@ if host=='alcf':
 #---------------------------------------------------------------------------------------------------
 if host=='olcf':
 
-    add_case('NOAA', n='NOAA', yr1=1990,yr2=2019, recalculate=False)
+    # add_case('NOAA', n='NOAA', yr1=1990,yr2=2019, recalculate=False)
+    # add_case('IMERG',n='IMERG',yr1=2011,yr2=2021, recalculate=False)
 
     # # ZM in-cloud water test
     # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','remap_90x180'
@@ -158,18 +159,54 @@ if host=='olcf':
     # add_case('E3SM.2026-ZM-ICW-00.F2010xx-ZM.ne30pg2.NN_4.zm_rad_0.alt_zm_call_1',n='alt-ZM-order',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
     # htype,first_file,num_files = 'output.daily.AVERAGE.nhours_x24',0,None#73*5
 
-    # ZM baseline simulations
-    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','remap_90x180'
-    scrip_file = os.getenv('HOME')+f'/E3SM/data_grid/ne30pg2_scrip.nc'
-    # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010-SCREAMv1',          n='ne256 noZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010xx-ZM-CICE',         n='ne256 w/ZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010xx-ZM-CICE.L128v3.6',n='ne256 w/ZM L128v3.6', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    prefix = 'E3SM.2026-ZM-BASE-01.ne256pg2.NN_256.F2010xx-ZM-CICE.COSP'
-    add_case(f'{prefix}',                            n='ne256+ZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    add_case(f'{prefix}.L128v3.6',                   n='ne256+ZM+L128v4', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    add_case(f'{prefix}.L128v3.6.phys_order_swap_1', n='ne256+ZM+L128v4+swap', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # htype,first_file,num_files = 'output.ne30pg2.1da.AVERAGE.nhours_x24',32,73*5 # 5 years - skip year 1
-    htype,first_file,num_files = 'output.ne30pg2.1da.AVERAGE.nhours_x24',0,73*5 # 5 years - make sure year 1 files are not present
+    # # ZM baseline simulations
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','remap_90x180'
+    # scrip_file = os.getenv('HOME')+f'/E3SM/data_grid/ne30pg2_scrip.nc'
+    # # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010-SCREAMv1',          n='ne256 noZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010xx-ZM-CICE',         n='ne256 w/ZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-BASE-00.ne256pg2.NN_128.F2010xx-ZM-CICE.L128v3.6',n='ne256 w/ZM L128v3.6', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # prefix = 'E3SM.2026-ZM-BASE-01.ne256pg2.NN_256.F2010xx-ZM-CICE.COSP'
+    # add_case(f'{prefix}',                            n='ne256+ZM', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case(f'{prefix}.L128v3.6',                   n='ne256+ZM+L128v4', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case(f'{prefix}.L128v3.6.phys_order_swap_1', n='ne256+ZM+L128v4+swap', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # htype,first_file,num_files = 'output.ne30pg2.1da.AVERAGE.nhours_x24',32,73*5 # 5 years - skip year 1
+    # htype,first_file,num_files = 'output.ne30pg2.1da.AVERAGE.nhours_x24',0,73*5 # 5 years - make sure year 1 files are not present
+
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    add_case('E3SM.2026-ZM-DEV-03.ne30pg2',                         n='control',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_0.1e-4',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_5e-5',                n='ftm_0.5e-4',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_1.0e-4',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T',       n='ftm_0.0001.rhc0_T',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T.tc0_T', n='ftm_0.0001.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T',         n='ftm_1e-5.rhc0_T',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T.tc0_T',   n='ftm_1e-5.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T',                  n='rhc0_T',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T.tc0_T',            n='rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
+    htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
+    
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='pfrz_F',      p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T',       n='pfrz_T',      p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F.ovs_T', n='pfrz_F.ovs_T',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T.ovs_T', n='pfrz_T.ovs_T',p=tmp_path,s=tmp_sub)
+    # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
+
+    # # check the impact of changing ZM to be limited by higher CAPE threshold but with shorter tau
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_5e-5.rhc0_T',n='control',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-04.ne30pg2.ftm_5e-5.rhc0_T.tau_1800.sct_T.sctmin_150.sctmax_150.scttau_21600.sctc_F',n='less frequent, more intense ZM',p=tmp_path,s=tmp_sub)
+    # htype = 'output.1da.AVERAGE.ndays_x'
+
+    # # v4 baseline
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','archive/atm/hist'
+    # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    # add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # htype,first_file,num_files = 'output.1da_ne30pg2.AVERAGE.ndays_x1',0,None
+
+
+
+    # plot_diff,add_diff = True,False
 
     # add_var('LW_flux_up_at_model_top')
     # add_var('precip_total_surf_mass_flux',s='precip')
@@ -178,9 +215,9 @@ if host=='olcf':
     # add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=False)
     # add_var('precip_total_surf_mass_flux',str='precip',normalize=False)
 
-    fig_title = 'Normalized Spectra'
+    # fig_title = 'Normalized Spectra'
     add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=True)
-    # add_var('precip_total_surf_mass_flux',str='precip',normalize=True)
+    add_var('precip_total_surf_mass_flux',str='precip',normalize=True)
 
 
     # add_var('LW_flux_up_at_model_top',    str='raw OLR',   normalize=False)
@@ -232,7 +269,8 @@ FONT_MED   = 8
 #---------------------------------------------------------------------------------------------------
 if host=='nersc': obs_root = '/global/cfs/cdirs/e3sm/diagnostics/observations/Atm/time-series'
 if host=='lcrc' : obs_root = '/lcrc/soft/climate/e3sm_diags_data/obs_for_e3sm_diags/time-series'
-if host=='olcf' : obs_root = '/ccs/proj/cli115/e3sm_diags_data/obs_for_e3sm_diags/time-series'
+# if host=='olcf' : obs_root = '/ccs/proj/cli115/e3sm_diags_data/obs_for_e3sm_diags/time-series'
+if host=='olcf' : obs_root = '/lustre/orion/cli115/world-shared/diagnostics/observations/Atm/time-series'
 if host=='alcf' : obs_root = '/lus/flare/projects/E3SMinput/diagnostics/observations/Atm/time-series'
 #---------------------------------------------------------------------------------------------------
 def get_tmp_file_name(case_in,var_in,case_opts):

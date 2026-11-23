@@ -27,16 +27,16 @@ def add_var(var_name,**kwargs):
 #---------------------------------------------------------------------------------------------------
 if host=='olcf':
 
-   ### ZM F90 vs C++ comparison
-   tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
-   # scrip_file = os.getenv('HOME')+f'/E3SM/data_grid/ne30pg2_scrip.nc'
-   scrip_file = os.getenv('HOME')+f'/E3SM/data_grid/ne4pg2_scrip.nc'
-   add_case('E3SM.2026-ZM-ICW-00.F2010xx-ZM.ne4pg2.NN_1.zm_rad_0', n='no zm_rad', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-   add_case('E3SM.2026-ZM-ICW-00.F2010xx-ZM.ne4pg2.NN_1.zm_rad_1', n='w/ zm_rad', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-   # htype,first_file,num_files = 'output.daily.AVERAGE.nhours_x24',0,None
-   htype,first_file,num_files = 'output.monthly.AVERAGE.nmonths_x1',0,12
-   # use_snapshot,ss_t = True,4
-   # htype,first_file,num_files = 'output.2D.INSTANT.nsteps_x1',0,1
+    ### ZM F90 vs C++ comparison
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # scrip_file = os.getenv('HOME')+f'/E3SM/data_grid/ne30pg2_scrip.nc'
+    scrip_file = os.getenv('HOME')+f'/E3SM/data_grid/ne4pg2_scrip.nc'
+    add_case('E3SM.2026-ZM-ICW-00.F2010xx-ZM.ne4pg2.NN_1.zm_rad_0', n='no zm_rad', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    add_case('E3SM.2026-ZM-ICW-00.F2010xx-ZM.ne4pg2.NN_1.zm_rad_1', n='w/ zm_rad', p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # htype,first_file,num_files = 'output.daily.AVERAGE.nhours_x24',0,None
+    htype,first_file,num_files = 'output.monthly.AVERAGE.nmonths_x1',0,12
+    # use_snapshot,ss_t = True,4
+    # htype,first_file,num_files = 'output.2D.INSTANT.nsteps_x1',0,1
 
 #---------------------------------------------------------------------------------------------------
 if host=='lcrc':

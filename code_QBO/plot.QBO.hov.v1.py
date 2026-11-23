@@ -49,12 +49,12 @@ if host=='olcf':
     # yr1,yr2=2,6
 
     # v4 baseline
-    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','archive/atm/hist'
     scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
     add_case('ERA5', n='ERA5')
     add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
     htype = 'output.1ma_ne30pg2.AVERAGE.nmonths_x1'
-    yr1,yr2=2010,2011
+    yr1,yr2=2010,2014
     
 
 #-------------------------------------------------------------------------------
@@ -110,9 +110,9 @@ if host=='llnl':
 # plev_target = np.array([   0.1, 0.2, 0.5, 1.,    2.,    3.,    5.,    7.,   10.,   20.,   30.,   50.,   70.,  100.,  125.,  150.,])*1e2
 plev_target = np.array([   1.,    2.,    3.,    5.,    7.,   10.,   20.,   30.,   50.,   70.,  100.,  125.,  150.,])*1e2
 # zlev_target = np.arange(10e3,50e3,1e3)
-zlev_target = np.arange(10e3,50e3+250,500)
+zlev_target = np.arange(10e3,55e3+250,500)
 
-use_height_coord = False
+use_height_coord = True
 
 #-------------------------------------------------------------------------------
 var, var_str = [],[]
@@ -296,12 +296,28 @@ for v in range(num_var):
                 data = ds[obs_var]
                 # data = data.rename({'plev':'lev'})
                 # data['lev'] = data['lev']#/1e2
-                data = data.sel(plev=plev_target)
+
+                #-------------------------------------------------------------------
+                if use_height_coord:
+                    print(''+' '*4+'interpolating to height coordinate...')
+                    ds_hgt = xr.open_dataset( f'{obs_root}/ERA5/zg_197901_201912.nc' )
+                    ds_hgt = ds_hgt.sel(time=slice(None if yr1 is None else str(yr1), None if yr2 is None else str(yr2)))
+                    # subset to the averaging band first - full 0.25 deg global 3D is ~9 GB per field
+                    lat_mask = (ds['lat']>=lat1) & (ds['lat']<=lat2)
+                    data = data.where(lat_mask, drop=True)
+                    zg   = ds_hgt['zg'].where(lat_mask, drop=True)  # geopotential height [m], no /g needed
+                    data_interp_hgt = hapy.interp_to_height( data, zg,
+                                                            zlev_target, lev_dim='plev',
+                                                            height_dim='zlev',extrapolate=False)
+                    data = data_interp_hgt
+                else:
+                    data = data.sel(plev=plev_target)
+                #------------------------------------------------------------------
 
                 data = mask_data(ds,data)
                 area = mask_data(ds,area)
                 data_avg = ( (data*area).sum(dim=xy_dims) / area.sum(dim=xy_dims) )
-
+                #-------------------------------------------------------------------
             else:
                 #-------------------------------------------------------------------
                 # comp = 'eam'
@@ -370,16 +386,19 @@ for v in range(num_var):
                     hapy.print_stat(ds[z_var],name=z_var)
                     print()
 
-                    data_interp_hgt = hapy.interp_to_height( ds[tvar], ds[z_var], zlev_target,
-                                                            lev_dim='lev', height_dim='zlev',extrapolate=False)
+                    data_interp_hgt = hapy.interp_to_height( ds[tvar], ds[z_var],
+                                                            zlev_target, lev_dim='lev', 
+                                                            height_dim='zlev',extrapolate=False)
                     data = data_interp_hgt
+
                 else:
                     print(''+' '*4+'interpolating to pressure coordinate...')
                     ps_var = None
                     if 'ps' in ds: ps_var = 'ps'
                     if 'PS' in ds: ps_var = 'PS'
-                    data = hapy.vinth2p_simple( ds[tvar], ds['hyam'], ds['hybm'], plev_target, ds[ps_var],
-                                                         interp_type='linear', extrapolate=False)
+                    data = hapy.vinth2p_simple( ds[tvar], ds['hyam'], ds['hybm'],
+                                                plev_target, ds[ps_var],
+                                                interp_type='linear', extrapolate=False)
                 #-------------------------------------------------------------------
                 data = mask_data(ds,data)
                 area = mask_data(ds,ds['area'])
