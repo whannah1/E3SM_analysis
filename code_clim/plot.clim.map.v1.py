@@ -354,30 +354,34 @@ if host=='lcrc':
     # add_case(f'{prefix}.ufs_1.usm_1.son_20.sox_60.mtc_0.3', n='usm=20-60+mtc=0.3',    p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
     # add_case(f'{prefix}.ufs_1.usm_1.son_20.sox_60.mtc_0.6', n='usm=20-60+mtc=0.6',    p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
     # add_case(f'{prefix}.ufs_1.usm_1.son_20.sox_60.mtc_0.8', n='usm=20-60+mtc=0.8',    p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
-    # add_case(f'{prefix}.ufs_1.usm_1.son_20.sox_60.mtc_1',   n='usm=20-60+mtc=1',      p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
-    # add_case(f'{prefix}.ufs_1.usm_1.son_20.sox_60.mtc_1.2', n='usm=20-60+mtc=1',      p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
+    # add_case(f'{prefix}.ufs_1.usm_1.son_20.sox_60.mtc_1',   n='usm=20-60+mtc=1.0',      p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
+    # add_case(f'{prefix}.ufs_1.usm_1.son_20.sox_60.mtc_1.2', n='usm=20-60+mtc=1.2',      p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
     # add_case(f'{prefix}.ufs_1.use_1.evn_2e-06.evx_4e-06',   n='use=2.0-4.0(E-06)',    p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
     # add_case(f'{prefix}.ufs_1.use_1.evn_1e-07.evx_6e-06',   n='use=0.1-6.0(E-06)',    p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
     add_case(f'{prefix}.ufs_1.use_1.evn_2.5e-06.evx_3.5e-06',n='use=2.5-3.5(E-06)',   p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
-    # add_case(f'{prefix}.ufs_1.use_1.evn_2.5e-06.evx_4.5e-06',n='use=2.5-4.5(E-06)',   p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
+    add_case(f'{prefix}.ufs_1.use_1.evn_2.5e-06.evx_4.5e-06',n='use=2.5-4.5(E-06)',   p=tmp_scratch, s='run',scrip_file=tmp_grid_file)
     htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',0,5*12
     # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x1',0,0
-    add_var('precip_total_surf_mass_flux',s='precip')
+    # add_var('precip_total_surf_mass_flux',s='precip')
+    # add_var('zm_prec')
     # add_var('VapWaterPath')
-    add_var('LiqWaterPath')
-    add_var('IceWaterPath')
+    # add_var('LiqWaterPath')
+    # add_var('IceWaterPath')
     # add_var('U',s='U850',lev=850)
     # add_var('zm_activity')
-    add_var('zm_prec')
     # add_var('mcsp_freq')
     # add_var('mcsp_shear')
     # add_var('mcsp_ds_out',lev='sum_abs')
     # add_var('mcsp_dq_out',lev='sum')
     # add_var('mcsp_du_out',lev='sum')
-    # add_var('evap_ds_out',lev='sum')
+    add_var('evap_ds_out',lev='sum')
     # add_var('evap_dq_out',lev='sum')
-    plot_diff,add_diff = True,False
-    # plot_diff,add_diff = True,True
+    # add_var('zm_T_mid_tend',lev='sum') # I didn't write this out
+    
+    # plot_diff,add_diff = True,False
+    plot_diff,add_diff = True,True
+
+    var_x_case = True
     
 
 #-------------------------------------------------------------------------------
@@ -476,8 +480,8 @@ if 'plot_diff' not in locals():
     # plot_diff,add_diff = True,False
     # plot_diff,add_diff = True,True
 
-print_stats          = True
-var_x_case           = False
+if 'print_stats' not in globals(): print_stats = True
+if 'var_x_case'  not in globals(): var_x_case  = False
 
 # num_plot_col = None => rows/cols set by var_x_case (var x panel grid)
 if 'num_plot_col' not in locals():
