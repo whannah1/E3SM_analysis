@@ -195,49 +195,54 @@ if host=='olcf':
     # add_var('LongwaveCloudForcing')
     # # add_var('T_2m',s='T_2m [K]', method='bias', obs_file=f'{obs_root}/t2m_197901_201912.remap_ne30pg2.nc', obs_var='t2m')
 
-    # ZM turb mix & autoconv scaling
-    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
-    scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2',                         n='control',   p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_0.1e-4',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_5e-5',                n='ftm_0.5e-4',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_1.0e-4',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_0.0001',             p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T',       n='ftm_0.0001.rhc0_T',      p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T.tc0_T', n='ftm_0.0001.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_1e-5',               p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T',         n='ftm_1e-5.rhc0_T',        p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T.tc0_T',   n='ftm_1e-5.rhc0_T.tc0_T',  p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T',                  n='rhc0_T',                 p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T.tc0_T',            n='rhc0_T.tc0_T',           p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
-    # add_var('precip_total_surf_mass_flux',s='precip_total')
-    # add_var('LiqWaterPath')
-    # add_var('IceWaterPath')
-    # add_var('ShortwaveCloudForcing')
-    # add_var('LongwaveCloudForcing')
-    add_var('U',s='U850',lev=850)
-    add_var('U',s='U200',lev=200)
-    # add_var('zm_T_mid_tend',lev='sum')
-    # add_var('evap_ds_out',lev='sum')
-    # add_var('evap_dq_out',lev='sum')
-    # plot_diff,add_diff = True,False
-
+    # # ZM turb mix & autoconv scaling
     # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
     # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
-    # kwargs = {'p':tmp_path,'s':tmp_sub,'scrip_file':scrip_file}
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2',                         n='control',   p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_0.1e-4',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_5e-5',                n='ftm_0.5e-4',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_1.0e-4',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_0.0001',             p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T',       n='ftm_0.0001.rhc0_T',      p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T.tc0_T', n='ftm_0.0001.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_1e-5',               p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T',         n='ftm_1e-5.rhc0_T',        p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T.tc0_T',   n='ftm_1e-5.rhc0_T.tc0_T',  p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T',                  n='rhc0_T',                 p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T.tc0_T',            n='rhc0_T.tc0_T',           p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+    # htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
+    # # add_var('precip_total_surf_mass_flux',s='precip_total')
+    # # add_var('LiqWaterPath')
+    # # add_var('IceWaterPath')
+    # # add_var('ShortwaveCloudForcing')
+    # # add_var('LongwaveCloudForcing')
+    # add_var('U',s='U850',lev=850)
+    # add_var('U',s='U200',lev=200)
+    # # add_var('zm_T_mid_tend',lev='sum')
+    # # add_var('evap_ds_out',lev='sum')
+    # # add_var('evap_dq_out',lev='sum')
+    # # plot_diff,add_diff = True,False
+
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    kwargs = {'p':tmp_path,'s':tmp_sub,'scrip_file':scrip_file}
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='pfrz_F.ovs_F',**kwargs)
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T',       n='pfrz_T.ovs_F',**kwargs)
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F.ovs_T', n='pfrz_F.ovs_T',**kwargs)
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T.ovs_T', n='pfrz_T.ovs_T',**kwargs)
-    # htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
-    # # add_var('precip_total_surf_mass_flux',s='precip_total')
-    # # add_var('zm_activity')
-    # # add_var('zm_prec')
+    add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='control',**kwargs)
+    add_case('E3SM.2026-ZM-DEV-06.ne30pg2.MICRO.mp_T',       n='ZM Micro',**kwargs)
+    htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
+    # add_var('precip_total_surf_mass_flux',s='precip_total')
+    # add_var('zm_prec')
+    # add_var('zm_activity')
     # add_var('zm_cape')
-    # # add_var('VapWaterPath')
-    # # add_var('LiqWaterPath')
-    # # add_var('IceWaterPath')
+    # add_var('VapWaterPath')
+    # add_var('LiqWaterPath')
+    # add_var('IceWaterPath')
+    add_var('U',s='U850',lev=850)
+    add_var('U',s='U200',lev=200)
+    plot_diff,add_diff = True,True
 
 #-------------------------------------------------------------------------------
 # if host=='nersc':

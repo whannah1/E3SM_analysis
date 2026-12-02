@@ -14,6 +14,7 @@ import matplotlib.colors as mcolors
 from matplotlib.patches import Rectangle
 import wavenumber_frequency_functions as wf
 import hapy; host = hapy.get_host()
+host = 'olcf' if 'olcf.ornl.gov' in str(host) else host  # frontier login nodes report frontier.olcf.ornl.gov
 #---------------------------------------------------------------------------------------------------
 import logging
 logging.getLogger().setLevel(logging.WARNING)
@@ -173,18 +174,18 @@ if host=='olcf':
     # # htype,first_file,num_files = 'output.ne30pg2.1da.AVERAGE.nhours_x24',32,73*5 # 5 years - skip year 1
     # htype,first_file,num_files = 'output.ne30pg2.1da.AVERAGE.nhours_x24',0,73*5 # 5 years - make sure year 1 files are not present
 
-    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2',                         n='control',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_0.1e-4',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_5e-5',                n='ftm_0.5e-4',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_1.0e-4',p=tmp_path,s=tmp_sub)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T',       n='ftm_0.0001.rhc0_T',p=tmp_path,s=tmp_sub)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T.tc0_T', n='ftm_0.0001.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T',         n='ftm_1e-5.rhc0_T',p=tmp_path,s=tmp_sub)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T.tc0_T',   n='ftm_1e-5.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T',                  n='rhc0_T',p=tmp_path,s=tmp_sub)
-    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T.tc0_T',            n='rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
-    htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2',                         n='control',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_0.1e-4',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_5e-5',                n='ftm_0.5e-4',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_1.0e-4',p=tmp_path,s=tmp_sub)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T',       n='ftm_0.0001.rhc0_T',p=tmp_path,s=tmp_sub)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001.rhc0_T.tc0_T', n='ftm_0.0001.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T',         n='ftm_1e-5.rhc0_T',p=tmp_path,s=tmp_sub)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5.rhc0_T.tc0_T',   n='ftm_1e-5.rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T',                  n='rhc0_T',p=tmp_path,s=tmp_sub)
+    # # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.rhc0_T.tc0_T',            n='rhc0_T.tc0_T',p=tmp_path,s=tmp_sub)
+    # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
     
     # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='pfrz_F',      p=tmp_path,s=tmp_sub)
@@ -192,6 +193,27 @@ if host=='olcf':
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F.ovs_T', n='pfrz_F.ovs_T',p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T.ovs_T', n='pfrz_T.ovs_T',p=tmp_path,s=tmp_sub)
     # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
+
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='control', p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-06.ne30pg2.MICRO.mp_T',       n='ZM Micro',p=tmp_path,s=tmp_sub)
+    # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
+
+    # 2026 aquaplanet KW sensitivity (run_E3SM.2026.AQP.olcf.py) - 390 days, skip 1st file (30-day spin-up)
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    prefix = 'E3SM.2026-AQP-01.ne30pg2'
+    add_case(f'{prefix}.AQP1',        n='control', p=tmp_path,s=tmp_sub)
+    add_case(f'{prefix}.AQP1.dsst_4', n='+4K',     p=tmp_path,s=tmp_sub)
+    add_case(f'{prefix}.AQP1.co2x_2', n='2xCO2',   p=tmp_path,s=tmp_sub)
+    add_case(f'{prefix}.AQP7',        n='3KEQ',    p=tmp_path,s=tmp_sub)
+    add_case(f'{prefix}.AQP9',        n='Ctrl-10N',p=tmp_path,s=tmp_sub)
+    add_case(f'{prefix}.AQP2',        n='Flat',    p=tmp_path,s=tmp_sub)
+    add_case(f'{prefix}.AQP1.rso_mld_10.rso_tau_20', n='RSO', p=tmp_path,s=tmp_sub)
+    htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',1,None
+    aqp_norm = os.getenv('WK_NORM','0')=='1'   # WK_NORM=1 python code_wk/plot.wk.v2.py
+    aqp_diff = os.getenv('WK_DIFF','0')=='1'   # WK_DIFF=1 => non-control panels show (case - control)
+    if aqp_diff: plot_diff,add_diff = True,False
+    fig_file = f'figs_wk/wk.v2.aqp-01.{"norm" if aqp_norm else "raw"}{".diff" if aqp_diff else ""}.png'
 
     # # check the impact of changing ZM to be limited by higher CAPE threshold but with shorter tau
     # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
@@ -212,19 +234,23 @@ if host=='olcf':
     # add_var('LW_flux_up_at_model_top')
     # add_var('precip_total_surf_mass_flux',s='precip')
     
-    # fig_title = 'Un-normalized Spectra'
-    # add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=False)
-    # add_var('precip_total_surf_mass_flux',str='precip',normalize=False)
+    fig_title = 'Un-normalized Spectra'
+    add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=False)
+    add_var('precip_total_surf_mass_flux',str='precip',normalize=False)
 
     # fig_title = 'Normalized Spectra'
-    add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=True)
-    add_var('precip_total_surf_mass_flux',str='precip',normalize=True)
+    # add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=True)
+    # add_var('precip_total_surf_mass_flux',str='precip',normalize=True)
 
 
     # add_var('LW_flux_up_at_model_top',    str='raw OLR',   normalize=False)
     # add_var('LW_flux_up_at_model_top',    str='norm OLR',  normalize=True)
     
 
+#---------------------------------------------------------------------------------------------------
+if 'aqp_norm' in locals():
+    for vo in var_opts_list: vo['normalize'] = aqp_norm
+    fig_title = 'Normalized Spectra' if aqp_norm else 'Un-normalized Spectra'
 #---------------------------------------------------------------------------------------------------
 lat1,lat2 = -15,15
 
@@ -240,7 +266,7 @@ segsize,noverlap = 96,60 # e3sm_diags
 # segsize,noverlap = 180,30
 
 #---------------------------------------------------------------------------------------------------
-fig_file      = 'figs_wk/wk.v2.png'
+if 'fig_file' not in locals(): fig_file = 'figs_wk/wk.v2.png'
 tmp_file_head = 'data_temp/wk.v2'
 
 if 'recalculate' not in locals(): recalculate = False
@@ -539,6 +565,14 @@ for v in range(num_var):
         dlev = None
         # if var[v]=='FLUT': mx=25 ; dx=int(mx*2/6) ; dlev = np.arange(-mx,mx+dx,dx)
         if var[v]=='FLUT': dx,nsub = 4,6 ; dlev = np.arange(-(dx*nsub-dx/2),dx*nsub-dx/2+dx,dx)
+        if dlev is None and locals().get('aqp_diff',False):
+            # robust symmetric range so one outlier case (e.g. Flat k=1) doesn't wash out the others;
+            # even number of levels => zero sits mid-bin (white), extremes saturate via the extend arrows
+            all_d = np.abs(np.concatenate([np.ravel(diff_list[c]) for c in range(num_case) if c!=diff_base]))
+            dmx = np.nanpercentile(all_d, 99.5)
+            mag = 10**np.floor(np.log10(dmx/10))
+            dx  = mag*min([s for s in [1,2,2.5,4,5,10] if s*mag >= dmx/10])  # round interval, 10 bins per side
+            dlev = np.array([l for l in np.arange(-10,11)*dx if abs(l)>dx/2])  # no zero level => white center bin
         if dlev is None:
             cmin,cmax,_ = nice_cntr_levels(diff_min*1.2, diff_max*0.8, max_steps=21, aboutZero=True)
             dlev = np.linspace(cmin,cmax,num=21)

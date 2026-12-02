@@ -55,11 +55,17 @@ if host=='olcf':
     # add_case(f'{prefix}.L128v3.6.phys_order_swap_1', n='ne256+ZM+L128v4+swap', p=tmp_path,s=tmp_sub)
     # yr1,yr2 = 2,6
 
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2',                         n='control',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_0.1e-4',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_5e-5',                n='ftm_0.5e-4',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_1.0e-4',p=tmp_path,s=tmp_sub)
+    # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
+    # yr1,yr2 = 0,6
+
     tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2',                         n='control',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_1e-5',                n='ftm_0.1e-4',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_5e-5',                n='ftm_0.5e-4',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-ZM-DEV-03.ne30pg2.ftm_0.0001',              n='ftm_1.0e-4',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='control', p=tmp_path,s=tmp_sub)
+    add_case('E3SM.2026-ZM-DEV-06.ne30pg2.MICRO.mp_T',       n='ZM Micro',p=tmp_path,s=tmp_sub)
     htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
     yr1,yr2 = 0,6
 
