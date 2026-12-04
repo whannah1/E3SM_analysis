@@ -15,6 +15,20 @@ def add_case(case_in,root=None,s=None,**kwargs):
    case_root.append(root)
    case_sub.append(s)
 #-------------------------------------------------------------------------------
+if host=='alcf':
+   ### QBO tuning
+   tmp_path,tmp_sub = '/lus/flare/projects/E3SM_Dec/whannah/scratch/bundles/E3SM.2026-v4-QBO-TUNE-00.ne256/cases','run'
+   # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_000.EF_0.35.CF_10.HD_0.5.HM_2.5',   n='',p=tmp_path,s=tmp_sub)
+   # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_001.EF_0.15.CF_18.HD_0.45.HM_2.5',  n='',p=tmp_path,s=tmp_sub)
+   # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_002.EF_0.16.CF_19.HD_0.35.HM_2.4',  n='',p=tmp_path,s=tmp_sub)
+   # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_003.EF_0.3.CF_14.HD_0.9.HM_4.2',    n='',p=tmp_path,s=tmp_sub)
+   add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_004.EF_0.24.CF_15.HD_0.72.HM_4.3',  n='',root=tmp_path,s=tmp_sub)
+   # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_006.EF_0.56.CF_15.HD_0.38.HM_3.5',  n='',p=tmp_path,s=tmp_sub)
+   # # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_005.EF_0.1.CF_20.HD_0.6.HM_1.9',    n='',p=tmp_path,s=tmp_sub)
+   # # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_007.EF_0.08.CF_20.HD_0.8.HM_1.7',   n='',p=tmp_path,s=tmp_sub)
+   htype = 'output.1ma.AVERAGE.nmonths_x1'
+   yr1,yr2=1,5
+#-------------------------------------------------------------------------------
 if host=='nersc':
    yr1,yr2=1995,1999
    grp_msz,ens_msz = 200,10
@@ -28,6 +42,7 @@ if host=='nersc':
    add_case('E3SM.2026-model-top-test-00.ne30pg2.F20TR.NN_8.top_km_35', n='E3SM top_km_35', clr='blue',  mrk='.',msz=grp_msz,yr1=yr1,yr2=yr2,gidx=1,root=tmp_scratch,s='run')
    add_case('E3SM.2026-model-top-test-00.ne30pg2.F20TR.NN_8.top_km_30', n='E3SM top_km_30', clr='purple',mrk='.',msz=grp_msz,yr1=yr1,yr2=yr2,gidx=1,root=tmp_scratch,s='run')
    add_case('E3SM.2026-model-top-test-00.ne30pg2.F20TR.NN_8.top_km_25', n='E3SM top_km_25', clr='pink',  mrk='.',msz=grp_msz,yr1=yr1,yr2=yr2,gidx=1,root=tmp_scratch,s='run')
+   type = '.eam.h0.'
 
 #-------------------------------------------------------------------------------
 if host=='lcrc':
@@ -59,6 +74,7 @@ if host=='lcrc':
    add_case('v3.LR.historical_0301',root=ens_root)
    add_case('v3.LR.historical_0311',root=ens_root)
    add_case('v3.LR.historical_0321',root=ens_root)
+   type = '.eam.h0.'
 
 #-------------------------------------------------------------------------------
 
@@ -155,7 +171,7 @@ for v in range(num_var):
          # but in a pinch we can still use the native grid h0 files
          if use_native_data:
             # data_sub = 'archive/atm/hist'
-            file_path = f'{case_root[c]}/{case_list[c]}/{case_sub[c]}/*.eam.h0.*'
+            file_path = f'{case_root[c]}/{case_list[c]}/{case_sub[c]}/*{htype}*'
             file_list = sorted(glob.glob(file_path))
          else:
             # data_sub = 'post/atm/180x360_aave/ts/monthly/30yr'

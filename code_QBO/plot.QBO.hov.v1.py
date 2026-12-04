@@ -20,17 +20,37 @@ def add_case(case_in,n=None,p=None,s=None,g=None,d=0,c='black',m=0,scrip_file=No
 #-------------------------------------------------------------------------------
 if host=='alcf':
     ### QBO tuning
-    tmp_path,tmp_sub = '/lus/flare/projects/E3SM_Dec/whannah/scratch/bundles/E3SM.2026-v4-QBO-TUNE-00.ne256/cases','run'
     htype = 'output.1ma.AVERAGE.nmonths_x1'
-    add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_000.EF_0.35.CF_10.HD_0.5.HM_2.5',   n='',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_001.EF_0.15.CF_18.HD_0.45.HM_2.5',  n='',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_002.EF_0.16.CF_19.HD_0.35.HM_2.4',  n='',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_003.EF_0.3.CF_14.HD_0.9.HM_4.2',    n='',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_004.EF_0.24.CF_15.HD_0.72.HM_4.3',  n='',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_005.EF_0.1.CF_20.HD_0.6.HM_1.9',    n='',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_006.EF_0.56.CF_15.HD_0.38.HM_3.5',  n='',p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_007.EF_0.08.CF_20.HD_0.8.HM_1.7',   n='',p=tmp_path,s=tmp_sub)
-    yr1,yr2=1,1
+    kwargs={'p':'/lus/flare/projects/E3SM_Dec/whannah/scratch/bundles/E3SM.2026-v4-QBO-TUNE-00.ne256/cases','s':'run'}
+    # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_000.EF_0.35.CF_10.HD_0.5.HM_2.5',   n='',**kwargs)
+    # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_001.EF_0.15.CF_18.HD_0.45.HM_2.5',  n='',**kwargs)
+    # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_002.EF_0.16.CF_19.HD_0.35.HM_2.4',  n='',**kwargs)
+    # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_003.EF_0.3.CF_14.HD_0.9.HM_4.2',    n='',**kwargs)
+    # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_004.EF_0.24.CF_15.HD_0.72.HM_4.3',  n='',**kwargs)
+    # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_006.EF_0.56.CF_15.HD_0.38.HM_3.5',  n='',**kwargs)
+    # # # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_005.EF_0.1.CF_20.HD_0.6.HM_1.9',    n='',**kwargs)
+    # # # add_case('E3SM.2026-v4-QBO-TUNE-00.ne256.F2010xx-ZM-CICE.member_007.EF_0.08.CF_20.HD_0.8.HM_1.7',   n='',**kwargs)
+
+    kwargs={'p':'/lus/flare/projects/E3SM_Dec/whannah/scratch/bundles/E3SM.2026-v4-QBO-TUNE-01.ne256/cases','s':'run'}
+    # add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_000.EF_0.2.CF_18.HD_1.HM_4.rft_2.tss_15',n='',**kwargs)  # failed
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_001.EF_0.2.CF_25.HD_1.HM_4.rft_2.tss_15',n='',**kwargs)  # running
+    # add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_002.EF_0.25.CF_18.HD_1.HM_4.rft_2.tss_15',n='',**kwargs)  # failed
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_003.EF_0.25.CF_25.HD_1.HM_4.rft_2.tss_15',n='',**kwargs)  # running
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_004.EF_0.2.CF_18.HD_1.HM_4.rft_5.tss_15',n='',**kwargs)  # running
+    # add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_005.EF_0.2.CF_25.HD_1.HM_4.rft_5.tss_15',n='',**kwargs)  # failed
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_006.EF_0.25.CF_18.HD_1.HM_4.rft_5.tss_15',n='',**kwargs)  # running
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_007.EF_0.25.CF_25.HD_1.HM_4.rft_5.tss_15',n='',**kwargs)  # running
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_008.EF_0.2.CF_18.HD_1.HM_4.rft_2.tss_8',n='',**kwargs)  # running
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_009.EF_0.2.CF_25.HD_1.HM_4.rft_2.tss_8',n='',**kwargs)  # running
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_010.EF_0.25.CF_18.HD_1.HM_4.rft_2.tss_8',n='',**kwargs)  # running
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_011.EF_0.25.CF_25.HD_1.HM_4.rft_2.tss_8',n='',**kwargs)  # running
+    # add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_012.EF_0.2.CF_18.HD_1.HM_4.rft_5.tss_8',n='',**kwargs)  # failed
+    # add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_013.EF_0.2.CF_25.HD_1.HM_4.rft_5.tss_8',n='',**kwargs)  # failed
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_014.EF_0.25.CF_18.HD_1.HM_4.rft_5.tss_8',n='',**kwargs)  # running
+    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_015.EF_0.25.CF_25.HD_1.HM_4.rft_5.tss_8',n='',**kwargs)  # running
+
+    yr1,yr2=1,2
+    # recalculate = False
 
 #-------------------------------------------------------------------------------
 if host=='olcf':
@@ -107,12 +127,13 @@ if host=='llnl':
 #                          100.,  125.,  150.,  175.,  200.,  225.,  250.,  300.,  350.,  400.,
 #                          450.,  500.,  550.,  600.,  650.,  700.,  750.,  775.,  800.,  825.,
 #                          850.,  875.,  900.,  925.,  950.,  975., 1000.])
-# plev_target = np.array([   0.1, 0.2, 0.5, 1.,    2.,    3.,    5.,    7.,   10.,   20.,   30.,   50.,   70.,  100.,  125.,  150.,])*1e2
-plev_target = np.array([   1.,    2.,    3.,    5.,    7.,   10.,   20.,   30.,   50.,   70.,  100.,  125.,  150.,])*1e2
+plev_target = np.array([   0.1, 0.2, 0.5, 1.,    2.,    3.,    5.,    7.,   10.,   20.,   30.,   50.,   70.,  100.,  125.,  150.,])*1e2
+# plev_target = np.array([   1.,    2.,    3.,    5.,    7.,   10.,   20.,   30.,   50.,   70.,  100.,  125.,  150.,])*1e2
+
 # zlev_target = np.arange(10e3,50e3,1e3)
 zlev_target = np.arange(10e3,55e3+250,500)
 
-use_height_coord = True
+if 'use_height_coord' not in locals(): use_height_coord = True
 
 #-------------------------------------------------------------------------------
 var, var_str = [],[]
@@ -127,7 +148,7 @@ add_var('U',s='Zonal Wind [m/s]')
 # add_var('T')
 # add_var('O3')
 
-recalculate = True
+if 'recalculate' not in locals(): recalculate = True
 
 #-------------------------------------------------------------------------------
 

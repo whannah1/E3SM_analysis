@@ -35,12 +35,17 @@ fig_file = 'figs_clim/clim.map.v1.png'
 #---------------------------------------------------------------------------------------------------
 if host=='alcf':
 
+    scrip_file = '/lus/flare/projects/E3SM_Dec/whannah/files_grid/ne30pg2_scrip.nc'
+    tmp_path,tmp_sub = '/lus/flare/projects/E3SM_Dec/whannah/scratch/bundles/E3SM.2026-v4-ZM-TUNE-00.ne30/cases','run'
+
+    kwargs = {'p':tmp_path,'s':tmp_sub,'scrip_file':scrip_file}
+
     # add_case('NOAA',n='NOAA',yr1=1990,yr2=2019, recalculate=False)
     # add_case('IMERG',n='IMERG',yr1=2011,yr2=2021, recalculate=False)
 
     ### E3SMv4 ZM tuning ensemble (bundled runs) - native ne30pg2 output
-    tmp_path,tmp_sub = '/lus/flare/projects/E3SM_Dec/whannah/scratch/bundles/E3SM.2026-v4-ZM-TUNE-00.ne30/cases','run'
-    add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE',                    n='default',  p=tmp_path,s=tmp_sub)
+    
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE',                    n='default',**kwargs)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cape_100',           n='cape_100', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cape_200',           n='cape_200', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cape_300',           n='cape_300', p=tmp_path,s=tmp_sub)
@@ -50,7 +55,7 @@ if host=='alcf':
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.dcape_0.05',         n='dcape_0.05', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.dcape_0.1',          n='dcape_0.1', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.mtc_0.5.mqc_0',      n='mtc_0.5.mqc_0', p=tmp_path,s=tmp_sub)
-    add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.mtc_0.3.mqc_0.3',    n='mtc_0.3.mqc_0.3', p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.mtc_0.3.mqc_0.3',    n='mtc_0.3.mqc_0.3', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.mtc_0.5.mqc_0.3',    n='mtc_0.5.mqc_0.3', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.mtc_0.5.mqc_0.5',    n='mtc_0.5.mqc_0.5', p=tmp_path,s=tmp_sub)
 
@@ -75,7 +80,7 @@ if host=='alcf':
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.c0l_0.002.c0o_0.003',n='c0l_0.002.c0o_0.003', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.c0l_0.002.c0o_0.001',n='c0l_0.002.c0o_0.001', p=tmp_path,s=tmp_sub)
 
-    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1',              n='cda_1', p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1',              n='cda_1',**kwargs)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.cape_100',     n='cda_1.cape_100', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.cape_200',     n='cda_1.cape_200', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.cape_300',     n='cda_1.cape_300', p=tmp_path,s=tmp_sub)
@@ -91,17 +96,55 @@ if host=='alcf':
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.alfa_0.2',     n='cda_1.alfa_0.2', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.alfa_0.3',     n='cda_1.alfa_0.3', p=tmp_path,s=tmp_sub)
     # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.tau_1800',     n='cda_1.tau_1800', p=tmp_path,s=tmp_sub)
+
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1', n='control',**kwargs) # cda_1.ufs_1
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.ke_5e-6', n='cda_1.ufs_1.ke_5e-6',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.ke_7.5e-6', n='cda_1.ufs_1.ke_7.5e-6',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.ke_1e-5', n='cda_1.ufs_1.ke_1e-5',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.1', n='cda_1.ufs_1.alfa_0.1',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.2', n='cda_1.ufs_1.alfa_0.2',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3', n='cda_1.ufs_1.alfa_0.3',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.tau_1200', n='cda_1.ufs_1.tau_1200',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.tau_1800', n='cda_1.ufs_1.tau_1800',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.tau_2400', n='cda_1.ufs_1.tau_2400',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.2.mqc_0.2', n='cda_1.ufs_1.mtc_0.2.mqc_0.2',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.3.mqc_0.3', n='mtc/mqc=0.3',**kwargs) # cda_1.ufs_1
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.4.mqc_0.4', n='cda_1.ufs_1.mtc_0.4.mqc_0.4',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.5.mqc_0.5', n='cda_1.ufs_1.mtc_0.5.mqc_0.5',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.3.mqc_0.5', n='cda_1.ufs_1.mtc_0.3.mqc_0.5',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.5.mqc_0.3', n='cda_1.ufs_1.mtc_0.5.mqc_0.3',p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.2.mqc_0.2.muc_-0.1', n='mtc=0.2 mqc=0.2 muc=-0.1',p=tmp_path,s=tmp_sub) # cda_1.ufs_1.
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.3.mqc_0.3.muc_-0.1', n='mtc/mqc=0.3 muc=-0.1',**kwargs) # cda_1.ufs_1.
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.4.mqc_0.4.muc_-0.1', n='mtc=0.4 mqc=0.4 muc=-0.1',p=tmp_path,s=tmp_sub) # cda_1.ufs_1.
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.5.mqc_0.5.muc_-0.1', n='mtc=0.5 mqc=0.5 muc=-0.1',p=tmp_path,s=tmp_sub) # cda_1.ufs_1.
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.2.mqc_0.2.muc_0.1',  n='mtc=0.2 mqc=0.2 muc=0.1',p=tmp_path,s=tmp_sub) # cda_1.ufs_1.
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.3.mqc_0.3.muc_0.1',  n='mtc=0.3 mqc=0.3 muc=0.1',**kwargs) # cda_1.ufs_1.
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.4.mqc_0.4.muc_0.1',  n='mtc=0.4 mqc=0.4 muc=0.1',p=tmp_path,s=tmp_sub) # cda_1.ufs_1.
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.mtc_0.5.mqc_0.5.muc_0.1',  n='mtc=0.5 mqc=0.5 muc=0.1',p=tmp_path,s=tmp_sub) # cda_1.ufs_1.
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5', n='cda_1.ufs_1.alfa_0.3.ke_1e-5',**kwargs)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800', n='cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800',**kwargs)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.mqc_0.3.muc_-0.1', n='cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.mqc_0.3.muc_-0.1',**kwargs)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.cape_100', n='cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.cape_100',**kwargs)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1200.cape_100', n='cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1200.cape_100',**kwargs)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.cape_100.mqc_0.3.muc_-0.1', n='cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.cape_100.mqc_0.3.muc_-0.1',**kwargs)
+    # add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.cape_100.mqc_0.3.muc_0.1', n='cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.cape_100.mqc_0.3.muc_0.1',**kwargs)
+
+    # Less Frequent, More Intense
+    add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5',                   n='CTRL',**kwargs)
+    add_case('E3SM.2026-v4-ZM-TUNE-00.ne30.F2010xx-ZM-CICE.cda_1.ufs_1.alfa_0.3.ke_1e-5.tau_1800.cape_100', n='LFMI',**kwargs)
     
     # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
     htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',0,None
 
     # fig_title = 'Normalized Spectra'
-    add_var('precip_total_surf_mass_flux')
+    add_var('precip_total_surf_mass_flux',s='precip')
     add_var('VapWaterPath')
     add_var('LiqWaterPath')
-    add_var('IceWaterPath')
+    # add_var('IceWaterPath')
+    add_var('U',s='U850',lev=850)
+    # add_var('U',s='U200',lev=200)
 
-    # plot_diff,add_diff = True,False
+    plot_diff,add_diff = True,True
 
 #---------------------------------------------------------------------------------------------------
 if host=='olcf':
@@ -399,15 +442,6 @@ if host=='llnl':
     # add_case('v3.2026-STRONG-ENS-TEST-01.start_2018-07-04.seed_113355',n='01 seed_113355',p='/p/vast1/strong/hannah6',s='run',scrip_file=scrip_file_path)
     # add_case('v3.2026-STRONG-ENS-TEST-01.start_2018-07-04.seed_224466',n='01 seed_224466',p='/p/vast1/strong/hannah6',s='run',scrip_file=scrip_file_path)
     htype,first_file,num_files = 'eam.h1',0,0
-
-#-------------------------------------------------------------------------------
-if host=='alcf':
-
-    tmp_grid_file = '/lus/flare/projects/E3SM_Dec/whannah/E3SM_grid_support/files_grid/ne256pg2_scrip.nc'
-    tmp_scratch = '/lus/flare/projects/E3SM_Dec/whannah/scratch'
-    add_case('E3SM.2026-osc-test-00.GPU.F2010-SCREAMv1.ne256pg2_ne256pg2.NN_256',         n='ne256 dt_phys=10min',p=tmp_scratch,s='run',scrip_file=tmp_grid_file)
-    # add_case('E3SM.2026-osc-test-00.GPU.F2010-SCREAMv1.ne256pg2_ne256pg2.NN_256.NCPL_288',n='ne256 dt_phys=5min', p=tmp_scratch,s='run',scrip_file=tmp_grid_file)
-    first_file,num_files = 5,0
 
 #---------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------
