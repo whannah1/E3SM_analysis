@@ -4,6 +4,8 @@ import os, subprocess as sp, numpy as np, xarray as xr, dask, copy, string, cmoc
 import cartopy.crs as ccrs, matplotlib.pyplot as plt, matplotlib.colors as mcolors#, uxarray as ux
 import hapy
 host = hapy.get_host()
+for h in ['olcf','nersc','lcrc','alcf','llnl']:
+  if h in host: host = h
 xr.set_options(use_new_combine_kwarg_defaults=True)
 #---------------------------------------------------------------------------------------------------
 name,case,case_dir,case_sub = [],[],[],[]
@@ -273,19 +275,33 @@ if host=='olcf':
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T',       n='pfrz_T.ovs_F',**kwargs)
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F.ovs_T', n='pfrz_F.ovs_T',**kwargs)
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T.ovs_T', n='pfrz_T.ovs_T',**kwargs)
-    add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='control',**kwargs)
-    add_case('E3SM.2026-ZM-DEV-06.ne30pg2.MICRO.mp_T',       n='ZM Micro',**kwargs)
+    # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='control',**kwargs)
+    # add_case('E3SM.2026-ZM-DEV-06.ne30pg2.MICRO.mp_T',       n='ZM Micro',**kwargs)
+    # htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
+    # # add_var('precip_total_surf_mass_flux',s='precip_total')
+    # # add_var('zm_prec')
+    # # add_var('zm_activity')
+    # # add_var('zm_cape')
+    # # add_var('VapWaterPath')
+    # # add_var('LiqWaterPath')
+    # # add_var('IceWaterPath')
+    # add_var('U',s='U850',lev=850)
+    # add_var('U',s='U200',lev=200)
+    # plot_diff,add_diff = True,True
+
+    ### DEV-08: ZM turbulent detrainment only (frac_turb_detr) vs symmetric (fte=ftd)
+    v8 = 'E3SM.2026-ZM-DEV-08.ne30pg2'
+    add_case(f'{v8}',                       n='control',     **kwargs)
+    add_case(f'{v8}.ftd_1e-5',              n='ftd=1e-5',    **kwargs)
+    add_case(f'{v8}.ftd_5e-5',              n='ftd=5e-5',    **kwargs)
+    add_case(f'{v8}.ftd_0.0001',            n='ftd=1e-4',    **kwargs)
+    add_case(f'{v8}.fte_0.0001.ftd_0.0001', n='fte=ftd=1e-4',**kwargs)
     htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
-    # add_var('precip_total_surf_mass_flux',s='precip_total')
-    # add_var('zm_prec')
-    # add_var('zm_activity')
-    # add_var('zm_cape')
-    # add_var('VapWaterPath')
-    # add_var('LiqWaterPath')
-    # add_var('IceWaterPath')
-    add_var('U',s='U850',lev=850)
-    add_var('U',s='U200',lev=200)
+    add_var('precip_total_surf_mass_flux',s='precip_total')
+    # add_var('LongwaveCloudForcing', s='LWCF')
+    # add_var('ShortwaveCloudForcing',s='SWCF')
     plot_diff,add_diff = True,True
+    diff_new_row = True
 
 #-------------------------------------------------------------------------------
 # if host=='nersc':
@@ -519,6 +535,11 @@ if 'plot_diff' not in locals():
     # plot_diff,add_diff = True,False
     # plot_diff,add_diff = True,True
 
+# diff_new_row = True => put the diff panels on their own row below the full fields, aligned under
+#   their case (only with plot_diff,add_diff = True,True) - grid becomes (2*num_var) x num_case.
+#   Useful for "squaring up" a figure with several cases and few variables.
+if 'diff_new_row' not in locals(): diff_new_row = False
+
 if 'print_stats' not in globals(): print_stats = True
 if 'var_x_case'  not in globals(): var_x_case  = False
 
@@ -560,6 +581,9 @@ elif plot_diff:
 else:
     for c in range(num_case): case_panels.append(('full',c))
 num_panel = len(case_panels)
+if diff_new_row and not (plot_diff and add_diff):
+    print('WARNING: diff_new_row only applies when plot_diff,add_diff = True,True - ignoring')
+    diff_new_row = False
 
 #---------------------------------------------------------------------------------------------------
 # set up figure objects
@@ -568,7 +592,9 @@ subplot_kwargs = {}
 subplot_kwargs['projection'] = ccrs.PlateCarree(central_longitude=180)
 # subplot_kwargs['projection'] = ccrs.PlateCarree()
 num_plots = num_var*num_panel
-if num_plot_col is None:
+if diff_new_row:
+    d1,d2 = 2*num_var, num_case
+elif num_plot_col is None:
     (d1,d2) = (num_var,num_panel) if var_x_case else (num_panel,num_var)
 else:
     d1 = int(np.ceil(num_plots / float(num_plot_col)))
@@ -580,6 +606,7 @@ title_fontsize,lable_fontsize = 20,18
 
 fig, axs = plt.subplots(d1,d2, subplot_kw=subplot_kwargs, figsize=figsize, squeeze=False )
 axs_flat = axs.flatten()
+used_axes = []
 
 #---------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------
@@ -812,11 +839,14 @@ for v in range(num_var):
         # print(img_kwargs)
         # print()
 
-        if num_plot_col is None:
+        if diff_new_row:
+            ax = axs[2*v+(1 if kind=='diff' else 0), c]
+        elif num_plot_col is None:
             ax = axs[v,p] if var_x_case else axs[p,v]
         else:
             ip = v*num_panel+p if var_x_case else p*num_var+v
             ax = axs_flat[ip]
+        used_axes.append(ax)
         ax.coastlines(linewidth=0.2,edgecolor='white')
         if kind=='diff':
             ax.set_title(f'{name[c]} - {name[diff_base]}',fontsize=title_fontsize, loc='left')
@@ -861,8 +891,8 @@ for v in range(num_var):
 
 #---------------------------------------------------------------------------------------------------
 # hide unused panels
-for i in range(num_plots, len(axs_flat)):
-    axs_flat[i].set_visible(False)
+for a in axs_flat:
+    if not any(a is u for u in used_axes): a.set_visible(False)
 #---------------------------------------------------------------------------------------------------
 # Finalize plot
 fig.savefig(fig_file, dpi=150, bbox_inches='tight')

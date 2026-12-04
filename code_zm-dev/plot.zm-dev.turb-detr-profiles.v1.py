@@ -17,7 +17,7 @@ cases = [('control',        f'{v8}'),
          ('ftd=5e-5',       f'{v8}.ftd_5e-5'),
          ('ftd=1e-4',       f'{v8}.ftd_0.0001'),
          ('fte=ftd=1e-4',   f'{v8}.fte_0.0001.ftd_0.0001')]
-clr = {'control':'k','ftd=1e-5':'C0','ftd=5e-5':'C1','ftd=1e-4':'C3','fte=ftd=1e-4':'C2'}
+clr = {'control':'C0','ftd=1e-5':'C1','ftd=5e-5':'C2','ftd=1e-4':'C3','fte=ftd=1e-4':'C4'}   # same order/colors as cldtop-vs-prc.v2
 lat_max  = 20
 t1       = 60.                                   # skip spin-up [days since start]
 bins     = [(2,8), (8,32), (32,1e4)]             # zm_prec bins [mm/d]
@@ -25,13 +25,13 @@ m2mmd    = 86400.*1e3
 s2d      = 86400.
 # (name, label, scale, list of fields summed)
 vars_out = [('heat', 'ZM heating [K/d]',              s2d,     ['zm_T_mid_tend']),
-            ('moist','ZM moistening [g/kg/d]',        s2d*1e3, ['zm_qv_tend']),
-            ('mflx', 'updraft mass flux [kg/m2/s]',   1.,      ['zm_mflx_up']),
+#            ('moist','ZM moistening [g/kg/d]',        s2d*1e3, ['zm_qv_tend']),   # dropped from plot
+#            ('mflx', 'updraft mass flux [kg/m2/s]',   1.,      ['zm_mflx_up']),   # dropped from plot
             ('detr', 'updraft detr. total [1/d]',     s2d,     ['zm_detr_up']),
             ('dcnd', 'detrained qc+qi [g/kg/d]',      s2d*1e3, ['zm_detr_qc','zm_detr_qi'])]
 tmp_dir  = os.getenv('HOME')+'/E3SM_analysis/data_temp'
 fig_head = os.getenv('HOME')+'/E3SM_analysis/figs_zm-dev/zm-dev.turb-detr-profiles.v1'
-recalculate = True
+recalculate = False
 #---------------------------------------------------------------------------------------------------
 def get_landfrac(case):
   f = sorted(glob.glob(f'{scratch}/{case}/run/{case}.elm.h0.*.nc'))[0]

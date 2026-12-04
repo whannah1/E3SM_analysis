@@ -12,6 +12,8 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.colors import BoundaryNorm
 import hapy; host = hapy.get_host()
+for h in ['olcf','nersc','lcrc']:
+  if h in host: host = h
 xr.set_options(use_new_combine_kwarg_defaults=True)
 #---------------------------------------------------------------------------------------------------
 case,case_opts_list = [],[]
