@@ -255,21 +255,21 @@ if host=='olcf':
     # add_case('E3SM.2026-ZM-DEV-06.ne30pg2.MICRO.mp_T',       n='ZM Micro',p=tmp_path,s=tmp_sub)
     # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',0,None
 
-    # 2026 aquaplanet KW sensitivity (run_E3SM.2026.AQP.olcf.py) - 390 days, skip 1st file (30-day spin-up)
-    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
-    prefix = 'E3SM.2026-AQP-01.ne30pg2'
-    add_case(f'{prefix}.AQP1',        n='control', p=tmp_path,s=tmp_sub)
-    add_case(f'{prefix}.AQP1.dsst_4', n='+4K',     p=tmp_path,s=tmp_sub)
-    add_case(f'{prefix}.AQP1.co2x_2', n='2xCO2',   p=tmp_path,s=tmp_sub)
-    add_case(f'{prefix}.AQP7',        n='3KEQ',    p=tmp_path,s=tmp_sub)
-    add_case(f'{prefix}.AQP9',        n='Ctrl-10N',p=tmp_path,s=tmp_sub)
-    add_case(f'{prefix}.AQP2',        n='Flat',    p=tmp_path,s=tmp_sub)
-    add_case(f'{prefix}.AQP1.rso_mld_10.rso_tau_20', n='RSO', p=tmp_path,s=tmp_sub)
-    htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',1,None
-    aqp_norm = os.getenv('WK_NORM','0')=='1'   # WK_NORM=1 python code_wk/plot.wk.v2.py
-    aqp_diff = os.getenv('WK_DIFF','0')=='1'   # WK_DIFF=1 => non-control panels show (case - control)
-    if aqp_diff: plot_diff,add_diff = True,False
-    fig_file = f'figs_wk/wk.v2.aqp-01.{"norm" if aqp_norm else "raw"}{".diff" if aqp_diff else ""}.png'
+    # # 2026 aquaplanet KW sensitivity (run_E3SM.2026.AQP.olcf.py) - 390 days, skip 1st file (30-day spin-up)
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # prefix = 'E3SM.2026-AQP-01.ne30pg2'
+    # add_case(f'{prefix}.AQP1',        n='control', p=tmp_path,s=tmp_sub)
+    # add_case(f'{prefix}.AQP1.dsst_4', n='+4K',     p=tmp_path,s=tmp_sub)
+    # add_case(f'{prefix}.AQP1.co2x_2', n='2xCO2',   p=tmp_path,s=tmp_sub)
+    # add_case(f'{prefix}.AQP7',        n='3KEQ',    p=tmp_path,s=tmp_sub)
+    # add_case(f'{prefix}.AQP9',        n='Ctrl-10N',p=tmp_path,s=tmp_sub)
+    # add_case(f'{prefix}.AQP2',        n='Flat',    p=tmp_path,s=tmp_sub)
+    # add_case(f'{prefix}.AQP1.rso_mld_10.rso_tau_20', n='RSO', p=tmp_path,s=tmp_sub)
+    # htype,first_file,num_files = 'output.1da.AVERAGE.ndays_x',1,None
+    # aqp_norm = os.getenv('WK_NORM','0')=='1'   # WK_NORM=1 python code_wk/plot.wk.v2.py
+    # aqp_diff = os.getenv('WK_DIFF','0')=='1'   # WK_DIFF=1 => non-control panels show (case - control)
+    # if aqp_diff: plot_diff,add_diff = True,False
+    # fig_file = f'figs_wk/wk.v2.aqp-01.{"norm" if aqp_norm else "raw"}{".diff" if aqp_diff else ""}.png'
 
     # # check the impact of changing ZM to be limited by higher CAPE threshold but with shorter tau
     # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
@@ -277,11 +277,21 @@ if host=='olcf':
     # add_case('E3SM.2026-ZM-DEV-04.ne30pg2.ftm_5e-5.rhc0_T.tau_1800.sct_T.sctmin_150.sctmax_150.scttau_21600.sctc_F',n='less frequent, more intense ZM',p=tmp_path,s=tmp_sub)
     # htype = 'output.1da.AVERAGE.ndays_x'
 
-    # # v4 baseline
-    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','archive/atm/hist'
-    # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
-    # add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # htype,first_file,num_files = 'output.1da_ne30pg2.AVERAGE.ndays_x1',0,None
+    # v4 baseline
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','archive/atm/hist'
+    htype,first_file,num_files = 'output.1da_ne30pg2.AVERAGE.ndays_x1',0,30 # 2-yr
+    scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',p=tmp_path,s=tmp_sub,htype=htype,scrip_file=scrip_file)
+    
+
+    # v4 baseline
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    htype,first_file,num_files = 'output.1da_ne45pg2.AVERAGE.ndays_x1',0,30 # 2-yr
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261207',   n='CICE',     htype=htype,p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261209',   n='CICE-fix', p=tmp_path,s=tmp_sub)
+    # add_case('E3SM.v4BL-F2010-MPAS.ne256pg2_oRRS18to6v3.20261207',n='MPAS',     htype=htype,p=tmp_path,s=tmp_sub)
+    
+    recalculate = True
 
 
 
@@ -290,13 +300,13 @@ if host=='olcf':
     # add_var('LW_flux_up_at_model_top')
     # add_var('precip_total_surf_mass_flux',s='precip')
     
-    fig_title = 'Un-normalized Spectra'
-    add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=False)
-    add_var('precip_total_surf_mass_flux',str='precip',normalize=False)
+    # fig_title = 'Un-normalized Spectra'
+    # add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=False)
+    # add_var('precip_total_surf_mass_flux',str='precip',normalize=False)
 
-    # fig_title = 'Normalized Spectra'
-    # add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=True)
-    # add_var('precip_total_surf_mass_flux',str='precip',normalize=True)
+    fig_title = 'Normalized Spectra'
+    add_var('LW_flux_up_at_model_top',    str='OLR',   normalize=True)
+    add_var('precip_total_surf_mass_flux',str='precip',normalize=True)
 
 
     # add_var('LW_flux_up_at_model_top',    str='raw OLR',   normalize=False)
@@ -472,7 +482,13 @@ for v in range(num_var):
                 obs_file = f'{obs_root}/IMERG_Daily/PRECT_200101_202012.nc'; var_name = 'PRECT'
                 ds = xr.open_dataset(obs_file)
             else:
-                file_path = f'{case_opts["p"]}/{case[c]}/{case_opts["s"]}/*{htype}*'
+                #---------------------------------------------------------------
+                htype_tmp = None
+                if 'htype' in globals(): htype_tmp = htype
+                if 'htype' in var_opts:  htype_tmp = var_opts['htype']
+                if 'htype' in case_opts: htype_tmp = case_opts['htype']
+                #---------------------------------------------------------------
+                file_path = f'{case_opts["p"]}/{case[c]}/{case_opts["s"]}/*{htype_tmp}*'
                 file_list = sorted(glob.glob(file_path))
                 #---------------------------------------------------------------
                 # print()

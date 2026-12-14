@@ -19,6 +19,34 @@ def add_var(**kwargs):
     for k, val in kwargs.items(): var_opts[k] = val
     # if 'str' not in var_opts: var_opts['str'] = var_name
     var_opts_list.append(var_opts)
+#---------------------------------------------------------------------------------------------------
+def get_data(ds,var_name):
+    # derive total precip from liquid + ice components if not present
+    if var_name=='precip_total_surf_mass_flux' \
+        and 'precip_total_surf_mass_flux' not in ds \
+        and 'precip_liq_surf_mass_flux' in ds \
+        and 'precip_ice_surf_mass_flux' in ds:
+        data = ds['precip_liq_surf_mass_flux'] + ds['precip_ice_surf_mass_flux']
+        data.name = var_name
+    elif var_name=='RESTOM':
+        data = ds['SW_flux_dn_at_model_top'] \
+              -ds['SW_flux_up_at_model_top'] \
+              -ds['LW_flux_up_at_model_top']
+    else:
+        data = ds[var_name]
+    return data
+#---------------------------------------------------------------------------------------------------
+if host=='olcf':
+
+    # v4 baseline
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261207',   n='CICE',     clr='black',ls='solid',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261209',   n='CICE-fix', clr='red',  ls='solid',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.v4BL-F2010-MPAS.ne256pg2_oRRS18to6v3.20261207',n='MPAS',     clr='blue', ls='solid',p=tmp_path,s=tmp_sub)
+    # htype,first_file,num_files = 'output.1ma_ne45pg2.AVERAGE.nmonths_x1',None,12*1
+    # htype,first_file,num_files = 'output.1da_ne45pg2.AVERAGE.ndays_x1',None,11
+    htype,first_file,num_files = 'output.3ha_ne45pg2.AVERAGE.nhours_x3',None,273
+
 #-------------------------------------------------------------------------------
 if host=='nersc':
     scratch_cpu = '/pscratch/sd/w/whannah/scream_scratch/pm-cpu'
@@ -130,8 +158,8 @@ if host=='nersc':
 
 #---------------------------------------------------------------------------------------------------
 
-add_var(x_var='VapWaterPath', y_var='precip_total_surf_mass_flux', str='precip vs VWP', \
-        htype=htype, xbin_min=20,xbin_max=64,use_log=False)
+# add_var(x_var='VapWaterPath', y_var='precip_total_surf_mass_flux', str='precip vs VWP', \
+#         htype=htype, xbin_min=20,xbin_max=64,use_log=False)
 
 # add_var(x_var='precip_total_surf_mass_flux', y_var='LW_flux_up_at_model_top', str='OLR vs precip', \
 #         htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
@@ -182,6 +210,25 @@ add_var(x_var='VapWaterPath', y_var='precip_total_surf_mass_flux', str='precip v
 # add_var(x_var='precip_total_surf_mass_flux', y_var='omega', str='omega vs precip', \
 #         htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
 
+# add_var(x_var='LiqWaterPath', y_var='LW_flux_up_at_model_top', str='OLR vs LWP', \
+#         htype=htype, xbin_min=0.01,xbin_max=8,use_log=True)
+add_var(x_var='IceWaterPath', y_var='LW_flux_up_at_model_top', str='OLR vs IWP', \
+        htype=htype, xbin_min=0.01,xbin_max=8,use_log=True)
+
+# add_var(x_var='LiqWaterPath', y_var='SW_flux_up_at_model_top', str='OSR vs LWP', \
+#         htype=htype, xbin_min=0.01,xbin_max=8,use_log=True)
+add_var(x_var='IceWaterPath', y_var='SW_flux_up_at_model_top', str='OSR vs IWP', \
+        htype=htype, xbin_min=0.01,xbin_max=8,use_log=True)
+
+# add_var(x_var='precip_total_surf_mass_flux', y_var='RESTOM', str='RESTOM vs precip', \
+#         htype=htype, xbin_min=0.1,xbin_max=1000,use_log=True)
+# add_var(x_var='LiqWaterPath', y_var='RESTOM', str='RESTOM vs LWP', \
+#         htype=htype, xbin_min=0.01,xbin_max=8,use_log=True)
+add_var(x_var='IceWaterPath', y_var='RESTOM', str='RESTOM vs IWP', \
+        htype=htype, xbin_min=0.01,xbin_max=8,use_log=True)
+
+num_plot_col = 1
+
 #---------------------------------------------------------------------------------------------------
 
 fig_file = 'figs_dp/dp.xy-bin.v1.png'
@@ -192,7 +239,8 @@ recalculate = True
 plot_diff   = False
 print_stats = True
 
-num_plot_col = min(1,len(var_opts_list))
+
+if 'num_plot_col' not in locals(): num_plot_col = min(1,len(var_opts_list))
 # num_plot_col = 2
 
 # ncol_chunk_size = int(100e3)
@@ -263,20 +311,20 @@ for v in range(num_var):
                 file_list = get_file_list(f'{case_dir}/{case[c]}/{case_sub}/*{htype_3D}*')
                 ds_3D = xr.open_mfdataset( file_list )
                 # x_da = ds_3D[ var_opts['x_var'] ].min(dim='lev')
-                x_da = ds_3D[ var_opts['x_var'] ].mean(dim='lev')
+                x_da = get_data(ds_3D, var_opts['x_var']).mean(dim='lev')
             else:
-                x_da = ds[ var_opts['x_var'] ]
+                x_da = get_data(ds, var_opts['x_var'])
 
             if var_opts['y_var']=='omega':
                 htype_3D = 'output.scream.3D.1hr.INSTANT.nhours_x1'
                 file_list = get_file_list(f'{case_dir}/{case[c]}/{case_sub}/*{htype_3D}*')
                 ds_3D = xr.open_mfdataset( file_list )
-                y_da = ds_3D[ var_opts['y_var'] ].min(dim='lev')
+                y_da = get_data(ds_3D, var_opts['y_var']).min(dim='lev')
             elif var_opts['y_var']=='zm_prec':
                 # convert ZM precip into fraction of total
-                y_da = ds[ var_opts['y_var'] ] / ds['precip_total_surf_mass_flux']
+                y_da = get_data(ds, var_opts['y_var']) / get_data(ds, 'precip_total_surf_mass_flux')
             else:
-                y_da = ds[ var_opts['y_var'] ]
+                y_da = get_data(ds, var_opts['y_var'])
             #-------------------------------------------------------------------
             if 'prec' in var_opts['x_var']: x_da = x_da *86400.*1e3
             #-------------------------------------------------------------------

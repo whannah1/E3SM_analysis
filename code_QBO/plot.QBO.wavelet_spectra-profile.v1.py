@@ -68,7 +68,19 @@ if host=='alcf':
    add_case('E3SM.2026-v4-QBO-TUNE-01.ne256.F2010xx-BETA-CICE-SPBC.member_015.EF_0.25.CF_25.HD_1.HM_4.rft_5.tss_8',n='',**kwargs)  # running
    htype = 'output.1ma.AVERAGE.nmonths_x1'
    recalculate = True
+#-------------------------------------------------------------------------------
+if host=='olcf':
 
+   add_case('ERA5', n='ERA5',yr1=1980,yr2=2019,recalculate=False)
+
+   # v4 baseline
+   scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+   kwargs={ 'yr1':2010,'yr2':2014,'scrip_file':scrip_file,
+            'p':'/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','s':'archive/atm/hist' }
+   add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',**kwargs)
+   htype = 'output.1ma_ne30pg2.AVERAGE.nmonths_x1'
+   # recalculate = True
+    
 #-------------------------------------------------------------------------------
 if host=='nersc':
 

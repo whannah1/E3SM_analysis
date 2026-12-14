@@ -36,6 +36,29 @@ if host=='nersc':
     add_case('E3SM.2026-RAYFRIC-TEST-00.ne30pg2.draytau_5.praytau_0',n='dyn_tau=5 phy_tau=0',clr='red',  ls='solid',p=scratch_gpu,s='run')
     add_case('E3SM.2026-RAYFRIC-TEST-00.ne30pg2.draytau_0.praytau_5',n='dyn_tau=0 phy_tau=5',clr='blue', ls='solid',p=scratch_gpu,s='run')
 
+#---------------------------------------------------------------------------------------------------
+if host=='olcf':
+
+    # v4 baseline
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261207',   n='CICE',     clr='black',ls='solid',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261209',   n='CICE-fix', clr='red',  ls='solid',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.v4BL-F2010-MPAS.ne256pg2_oRRS18to6v3.20261207',n='MPAS',     clr='blue', ls='solid',p=tmp_path,s=tmp_sub)
+    # htype,first_file,num_files = 'output.1ma_ne45pg2.AVERAGE.nmonths_x1',None,12*1
+    # htype,first_file,num_files = 'output.1da_ne45pg2.AVERAGE.ndays_x1',None,1
+    htype,first_file,num_files = 'output.3ha_ne45pg2.AVERAGE.nhours_x3',None,10
+    # add_var('precip_total_surf_mass_flux',s='precip_total')
+    add_var('VapWaterPath')
+    # add_var('LiqWaterPath')
+    add_var('IceWaterPath')
+    # add_var('RESTOM',s='RESTOM')
+    # add_var('SW_flux_up_at_model_top',str='OSR')
+    # add_var('LW_flux_up_at_model_top',str='OLR')
+    # add_var('ShortwaveCloudForcing')
+    # add_var('LongwaveCloudForcing')
+    # add_var('T_2m',s='T_2m [K]')
+    # add_var('T_2m',s='T_2m [K]', method='bias', obs_file=f'{obs_root}/t2m_197901_201912.remap_ne30pg2.nc', obs_var='t2m')
+    
 # --------------------------------------------------------------------------------------------------
 
 # add_var('U',method='max')
@@ -52,10 +75,10 @@ if host=='nersc':
 # add_var('U',method='min')
 # add_var('U',method='absmax')
 
-add_var('U',method='absavg',lev=0,str='U absavg k=0')
-add_var('U',method='absavg',lev=1,str='U absavg k=1')
-add_var('U',method='absavg',lev=2,str='U absavg k=2')
-add_var('U',method='absavg',lev=3,str='U absavg k=3')
+# add_var('U',method='absavg',lev=0,str='U absavg k=0')
+# add_var('U',method='absavg',lev=1,str='U absavg k=1')
+# add_var('U',method='absavg',lev=2,str='U absavg k=2')
+# add_var('U',method='absavg',lev=3,str='U absavg k=3')
 
 
 # --------------------------------------------------------------------------------------------------
@@ -117,7 +140,15 @@ for v in range(num_var):
         file_list = get_file_list(f'{case_opts["p"]}/{case[c]}/{case_opts["s"]}/*{htype_loc}*')
         # ----------------------------------------------------------------------
         ds = xr.open_mfdataset(file_list, decode_times=False)
-        data = ds[var[v]]
+        # ----------------------------------------------------------------------
+        if var[v]=='precip_total_surf_mass_flux' \
+            and 'precip_total_surf_mass_flux' not in ds \
+            and 'precip_liq_surf_mass_flux' in ds \
+            and 'precip_ice_surf_mass_flux' in ds:
+            data = ds['precip_liq_surf_mass_flux'] + ds['precip_ice_surf_mass_flux']
+        else:
+            data = ds[var[v]]
+        # ----------------------------------------------------------------------
         if 'lev' in var_opts and 'lev' in data.dims: data = data.isel(lev=var_opts['lev'])
         # ----------------------------------------------------------------------
         # reduce over all non-time dimensions

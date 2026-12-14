@@ -13,7 +13,7 @@ MAPS_ROOT=/lus/flare/projects/E3SM_Dec/whannah/files_map
 
 ncremap -G ttl='ERA5 0.25 degree grid'#latlon=721,1440#snwe=-90,90,-0.125,359.875#lat_typ=cap#lat_drc=n2s#lon_typ=grn_ctr -g ${GRID_ROOT}/scrip_ERA5_721x1440.nc
 
-DST_NE=30
+DST_NE=45
 SRC_GRID=${GRID_ROOT}/scrip_ERA5_721x1440.nc
 DST_GRID=${GRID_ROOT}/ne${DST_NE}pg2_scrip.nc
 
@@ -39,7 +39,7 @@ if host=='alcf':
 #   map_root = ???
 # if host=='lcrc':
 #---------------------------------------------------------------------------------------------------
-dst_grid = 'ne30pg2'
+dst_grid = 'ne45pg2' # ne30pg2 / ne45pg2
 dst_sub = f'diag_data_remap_{dst_grid}'
 map_alg = 'traave'
 
@@ -48,10 +48,10 @@ map_file = f'{map_root}/map_721x1440_to_{dst_grid}_{map_alg}.nc'
 
 var_list = []
 # var_list.append('sp')
-var_list.append('t2m')
+# var_list.append('t2m')
 # var_list.append('tas')
 # var_list.append('ua')
-var_list.append('tp')
+# var_list.append('tp')
 var_list.append('rlut')
 var_list.append('rsut')
 #---------------------------------------------------------------------------------------------------

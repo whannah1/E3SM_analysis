@@ -19,6 +19,30 @@ def add_var(**kwargs):
     for k, val in kwargs.items(): var_opts[k] = val
     # if 'str' not in var_opts: var_opts['str'] = var_name
     var_opts_list.append(var_opts)
+#---------------------------------------------------------------------------------------------------
+def get_data(ds,var_name):
+    # derive total precip from liquid + ice components if not present
+    if var_name=='precip_total_surf_mass_flux' \
+        and 'precip_total_surf_mass_flux' not in ds \
+        and 'precip_liq_surf_mass_flux' in ds \
+        and 'precip_ice_surf_mass_flux' in ds:
+        data = ds['precip_liq_surf_mass_flux'] + ds['precip_ice_surf_mass_flux']
+        data.name = var_name
+    else:
+        data = ds[var_name]
+    return data
+#---------------------------------------------------------------------------------------------------
+if host=='olcf':
+
+    # v4 baseline
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261207',   n='CICE',     clr='black',ls='solid',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261209',   n='CICE-fix', clr='red',  ls='solid',p=tmp_path,s=tmp_sub)
+    add_case('E3SM.v4BL-F2010-MPAS.ne256pg2_oRRS18to6v3.20261207',n='MPAS',     clr='blue', ls='solid',p=tmp_path,s=tmp_sub)
+    # htype,first_file,num_files = 'output.1ma_ne45pg2.AVERAGE.nmonths_x1',None,12*1
+    # htype,first_file,num_files = 'output.1da_ne45pg2.AVERAGE.ndays_x1',None,1
+    htype,first_file,num_files = 'output.3ha_ne45pg2.AVERAGE.nhours_x3',None,20
+
 #-------------------------------------------------------------------------------
 if host=='nersc':
     scratch_cpu = '/pscratch/sd/w/whannah/scream_scratch/pm-cpu'
@@ -187,8 +211,8 @@ for v in range(num_var):
             x_ds = xr.open_mfdataset( x_file_list )
             z_ds = xr.open_mfdataset( z_file_list )
             #-------------------------------------------------------------------
-            x_da = x_ds[ var_opts['x_var'] ]
-            z_da = z_ds[ var_opts['z_var'] ]
+            x_da = get_data(x_ds, var_opts['x_var'])
+            z_da = get_data(z_ds, var_opts['z_var'])
             ilev = z_ds['ilev']
             #-------------------------------------------------------------------
             if 'prec' in var_opts['x_var']: x_da = x_da *86400.*1e3

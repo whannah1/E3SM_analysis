@@ -227,18 +227,36 @@ if host=='olcf':
     # plot_diff,add_diff = True,True
     # add_var('isccp_cldtot')
 
-    # # v4 baseline
-    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
-    # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    # v4 baseline
+    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'    
     # obs_root = '/lustre/orion/cli115/proj-shared/hannah6/obs_data/ERA5/diag_data_remap_ne30pg2'
-    # add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
-    # htype,first_file,num_files = 'output.1ma_ne30pg2.AVERAGE.nmonths_x1',None,12*1
-    # # add_var('precip_total_surf_mass_flux',s='precip_total')
-    # # add_var('LiqWaterPath')
-    # # add_var('IceWaterPath')
+
+    scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    htype = 'output.1ma_ne30pg2.AVERAGE.nmonths_x1'
+    add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',p=tmp_path,s='archive/atm/hist',htype=htype,scrip_file=scrip_file)
+    
+
+    scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne45pg2_scrip.nc'
+    htype = 'output.1ma_ne45pg2.AVERAGE.nmonths_x1'
+    # htype,first_file,num_files = 'output.1da_ne45pg2.AVERAGE.ndays_x1',None,1
+    # htype,first_file,num_files = 'output.1da_ne45pg2.AVERAGE.ndays_x1',None,1
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261207',   n='CICE',    p=tmp_path,s=tmp_sub,htype=htype,scrip_file=scrip_file)
+    add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261209',   n='CICE-fix',p=tmp_path,s=tmp_sub,htype=htype,scrip_file=scrip_file)
+    # add_case('E3SM.v4BL-F2010-MPAS.ne256pg2_oRRS18to6v3.20261207',n='MPAS',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
+
+    first_file,num_files = None,12*1
+    
+    # add_var('precip_total_surf_mass_flux',s='precip_total')
+    # add_var('LiqWaterPath')
+    # add_var('IceWaterPath')
+    # add_var('SW_flux_up_at_model_top',s='OSR')
+    # add_var('LW_flux_up_at_model_top',s='OLR')
+    add_var('RESTOM',s='RESTOM')
     # add_var('ShortwaveCloudForcing')
     # add_var('LongwaveCloudForcing')
-    # # add_var('T_2m',s='T_2m [K]', method='bias', obs_file=f'{obs_root}/t2m_197901_201912.remap_ne30pg2.nc', obs_var='t2m')
+    # add_var('T_2m',s='T_2m [K]')
+    # add_var('T_2m',s='T_2m [K]', method='bias', obs_file=f'{obs_root}/t2m_197901_201912.remap_ne30pg2.nc', obs_var='t2m')
+    # plot_diff,add_diff = True,True
 
     # # ZM turb mix & autoconv scaling
     # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
@@ -268,9 +286,10 @@ if host=='olcf':
     # # add_var('evap_dq_out',lev='sum')
     # # plot_diff,add_diff = True,False
 
-    tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
-    scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
-    kwargs = {'p':tmp_path,'s':tmp_sub,'scrip_file':scrip_file}
+    ### DEV-05: plume freezing & microphysics port
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    # kwargs = {'p':tmp_path,'s':tmp_sub,'scrip_file':scrip_file}
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F',       n='pfrz_F.ovs_F',**kwargs)
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_T',       n='pfrz_T.ovs_F',**kwargs)
     # add_case('E3SM.2026-ZM-DEV-05.ne30pg2.LEL.pfrz_F.ovs_T', n='pfrz_F.ovs_T',**kwargs)
@@ -289,19 +308,22 @@ if host=='olcf':
     # add_var('U',s='U200',lev=200)
     # plot_diff,add_diff = True,True
 
-    ### DEV-08: ZM turbulent detrainment only (frac_turb_detr) vs symmetric (fte=ftd)
-    v8 = 'E3SM.2026-ZM-DEV-08.ne30pg2'
-    add_case(f'{v8}',                       n='control',     **kwargs)
-    add_case(f'{v8}.ftd_1e-5',              n='ftd=1e-5',    **kwargs)
-    add_case(f'{v8}.ftd_5e-5',              n='ftd=5e-5',    **kwargs)
-    add_case(f'{v8}.ftd_0.0001',            n='ftd=1e-4',    **kwargs)
-    add_case(f'{v8}.fte_0.0001.ftd_0.0001', n='fte=ftd=1e-4',**kwargs)
-    htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
-    add_var('precip_total_surf_mass_flux',s='precip_total')
-    # add_var('LongwaveCloudForcing', s='LWCF')
-    # add_var('ShortwaveCloudForcing',s='SWCF')
-    plot_diff,add_diff = True,True
-    diff_new_row = True
+    # ### DEV-08: ZM turbulent detrainment only (frac_turb_detr) vs symmetric (fte=ftd)
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
+    # kwargs = {'p':tmp_path,'s':tmp_sub,'scrip_file':scrip_file}
+    # v8 = 'E3SM.2026-ZM-DEV-08.ne30pg2'
+    # add_case(f'{v8}',                       n='control',     **kwargs)
+    # add_case(f'{v8}.ftd_1e-5',              n='ftd=1e-5',    **kwargs)
+    # add_case(f'{v8}.ftd_5e-5',              n='ftd=5e-5',    **kwargs)
+    # add_case(f'{v8}.ftd_0.0001',            n='ftd=1e-4',    **kwargs)
+    # add_case(f'{v8}.fte_0.0001.ftd_0.0001', n='fte=ftd=1e-4',**kwargs)
+    # htype,first_file,num_files = 'output.1ma.AVERAGE.nmonths_x1',None,12*5
+    # add_var('precip_total_surf_mass_flux',s='precip_total')
+    # # add_var('LongwaveCloudForcing', s='LWCF')
+    # # add_var('ShortwaveCloudForcing',s='SWCF')
+    # plot_diff,add_diff = True,True
+    # diff_new_row = True
 
 #-------------------------------------------------------------------------------
 # if host=='nersc':

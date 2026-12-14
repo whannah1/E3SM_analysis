@@ -3,16 +3,12 @@ import matplotlib, matplotlib.pyplot as plt, matplotlib.ticker as mticker
 from matplotlib.colors import BoundaryNorm; matplotlib.use('Agg')
 import hapy; host = hapy.get_host()
 #-------------------------------------------------------------------------------
-case_name,case,case_dir,case_sub,case_grid,clr,dsh,mrk = [],[],[],[],[],[],[],[]
-def add_case(case_in,n=None,p=None,s=None,g=None,d=0,c='black',m=0,scrip_file=None):
-    global name,case,case_dir,case_sub,clr,dsh,mrk
-    if n is None:
-        tmp_name = ''
-    else:
-        tmp_name = n
-    case.append(case_in); case_name.append(tmp_name)
-    case_dir.append(p); case_sub.append(s); case_grid.append(g)
-    dsh.append(d) ; clr.append(c) ; mrk.append(m)
+case,case_opts_list = [],[]
+def add_case(case_in,**kwargs):
+    case.append(case_in)
+    case_opts = dict(kwargs)
+    if 'n' not in case_opts: case_opts['n'] = case_in
+    case_opts_list.append(case_opts)
 #-------------------------------------------------------------------------------
 # Create tarball of hov data:
 # tar -czvf QBO.hov.2023_L80_ensemble.tar.gz data_temp/QBO.hov.* 
@@ -71,10 +67,21 @@ if host=='olcf':
     # v4 baseline
     tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','archive/atm/hist'
     scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne30pg2_scrip.nc'
-    add_case('ERA5', n='ERA5')
-    add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105 baseline',p=tmp_path,s=tmp_sub,scrip_file=scrip_file)
     htype = 'output.1ma_ne30pg2.AVERAGE.nmonths_x1'
-    yr1,yr2=2010,2014
+    add_case('ERA5', n='ERA5')
+    add_case('E3SM.2026-v4-baseline-00.ne256pg2.20261105',n='20261105',p=tmp_path,s=tmp_sub,htype=htype,scrip_file=scrip_file)
+    yr1,yr2=2010,2011
+
+    # # v4 baseline
+    # tmp_path,tmp_sub = '/lustre/orion/cli115/proj-shared/hannah6/e3sm_scratch','run'
+    # scrip_file = '/lustre/orion/cli115/proj-shared/hannah6/files_grid/ne45pg2_scrip.nc'
+    # htype = 'output.1ma_ne45pg2.AVERAGE.nmonths_x1'
+    # # htype,first_file,num_files = 'output.1da_ne45pg2.AVERAGE.ndays_x1',None,1
+    # # htype,first_file,num_files = 'output.1da_ne45pg2.AVERAGE.ndays_x1',None,1
+    # add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261207',   n='20261207 CICE',    p=tmp_path,s=tmp_sub,htype=htype,scrip_file=scrip_file)
+    # add_case('E3SM.v4BL-F2010-CICE.ne256pg2_ne256pg2.20261209',   n='CICE-fix',         p=tmp_path,s=tmp_sub,htype=htype,scrip_file=scrip_file)
+    # # add_case('E3SM.v4BL-F2010-MPAS.ne256pg2_oRRS18to6v3.20261207',n='20261207 MPAS',p=tmp_path,s=tmp_sub,htype=htype,scrip_file=scrip_file)
+    # yr1,yr2=2010,2010
     
 
 #-------------------------------------------------------------------------------
@@ -136,10 +143,13 @@ zlev_target = np.arange(10e3,55e3+250,500)
 if 'use_height_coord' not in locals(): use_height_coord = True
 
 #-------------------------------------------------------------------------------
-var, var_str = [],[]
-def add_var(var_in,s=None):
-    var.append(var_in)
-    var_str.append(var_in if s is None else s)
+var,var_opts_list = [],[]
+def add_var(var_name,**kwargs):
+    var.append(var_name)
+    var_opts = dict(kwargs)
+    if 's' in var_opts: var_opts['str'] = var_opts.pop('s')  # allow legacy s= alias
+    if 'str' not in var_opts: var_opts['str'] = var_name
+    var_opts_list.append(var_opts)
 #-------------------------------------------------------------------------------
 
 # add_var('U',s='Zonal Wind [m/s]')
@@ -283,12 +293,14 @@ all_vlev    = {}   # all_vlev[v][c]    = 1D float array
 all_clev   = {}   # contour levels per variable
 
 for v in range(num_var):
+    var_opts = var_opts_list[v]
     hapy.print_line()
     print('\n'+' '*2+f'var: '+var[v])
     tvar = var[v]
     data_list,time_list,vlev_list = [],[],[]
     
     for c in range(num_case):
+        case_opts = case_opts_list[c]
         print('\n'+' '*4+f'case: {hapy.tclr.CYAN}{case[c]}{hapy.tclr.END}')
 
         if recalculate:
@@ -342,9 +354,15 @@ for v in range(num_var):
             else:
                 #-------------------------------------------------------------------
                 # comp = 'eam'
-                # file_path = f'{case_dir[c]}/{case[c]}/{case_sub[c]}/*.{comp}.{htype}.*'
-                # file_path = f'{case_dir[c]}/{case[c]}/{case_sub[c]}/{case[c]}.{comp}.{htype}.*' # used for certain v3HR cases
-                file_path = f'{case_dir[c]}/{case[c]}/{case_sub[c]}/*{htype}*.nc' # used for SCREAM
+                # file_path = f'{case_opts["p"]}/{case[c]}/{case_opts["s"]}/*.{comp}.{htype_tmp}.*'
+                # file_path = f'{case_opts["p"]}/{case[c]}/{case_opts["s"]}/{case[c]}.{comp}.{htype_tmp}.*' # used for certain v3HR cases
+                #---------------------------------------------------------------
+                # htype precedence: case > var > global
+                htype_tmp = htype
+                if 'htype' in var_opts:  htype_tmp = var_opts['htype']
+                if 'htype' in case_opts: htype_tmp = case_opts['htype']
+                #---------------------------------------------------------------
+                file_path = f'{case_opts["p"]}/{case[c]}/{case_opts["s"]}/*{htype_tmp}*.nc' # used for SCREAM
                 file_list = sorted(glob.glob(file_path))
                 #-------------------------------------------------------------------
                 if file_list==[]:
@@ -469,7 +487,7 @@ for v in range(num_var):
     # print stats after time averaging
     print()
     for c in range(num_case):
-        hapy.print_stat(data_list[c],name=f'{case_name[c]:40} {var[v]}',stat='naxsh',indent='    ',compact=True)
+        hapy.print_stat(data_list[c],name=f'{case_opts_list[c]['n']:40} {var[v]}',stat='naxsh',indent='    ',compact=True)
     #----------------------------------------------------------------------------
 
     # Determine contour levels for this variable
@@ -540,7 +558,7 @@ for c in range(num_case):
         # overlay zero contour
         ax.contour(tvec, lvec, data2d, levels=[0], colors='k', linewidths=0.8, linestyles='--')
 
-        _finalize_ax(ax, tvec, lvec, var_str[v_fill], case_name[c], panel_labels[ip],
+        _finalize_ax(ax, tvec, lvec, var_opts_list[v_fill]['str'], case_opts_list[c]['n'], panel_labels[ip],
                          use_height_coord)
 
         if not use_common_label_bar:
@@ -577,7 +595,7 @@ for c in range(num_case):
                 ax.contour(tvec_c, lvec_c, data_cont, levels=pos_levels,
                               colors='k', linewidths=1.5, linestyles='-')
 
-            _finalize_ax(ax, tvec, lvec, var_str[v_fill], case_name[c], panel_labels[ip],
+            _finalize_ax(ax, tvec, lvec, var_opts_list[v_fill]['str'], case_opts_list[c]['n'], panel_labels[ip],
                              use_height_coord)
 
             if not use_common_label_bar:
